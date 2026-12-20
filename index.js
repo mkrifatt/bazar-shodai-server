@@ -53,7 +53,7 @@ function createApp({products, orders, frontend}) {
   app.use('/images', express.static(path.join(__dirname,'images')));
   if(frontend){
     app.use(express.static(frontend));
-    app.use((req,res,next)=>{if(req.method==='GET' && !path.extname(req.path)) return res.sendFile(path.join(frontend,'index.html'));next()});
+    app.use((req,res,next)=>{if(req.method==='GET' && !path.extname(req.path)) return res.sendFile('index.html',{root:frontend});next()});
   }
   app.use((err,req,res,next)=>{
     if(err.type==='entity.parse.failed'||err.type==='entity.too.large') return res.status(err.status).json({error:'Invalid request.'});
@@ -71,7 +71,7 @@ async function main() {
   await products.bulkWrite(catalog.map(row=>({updateOne:{filter:{_id:row._id},update:{$setOnInsert:row},upsert:true}})));
   await orders.createIndex({owner:1,createdAt:-1});
   await orders.createIndex({expiresAt:1},{expireAfterSeconds:0});
-  const frontend=path.resolve(process.env.CLIENT_BUILD_DIR || path.join(__dirname,'.storefront','build'));
+  const frontend=path.resolve(process.env.CLIENT_BUILD_DIR || path.join(__dirname,'storefront-build','build'));
   if (!fs.existsSync(path.join(frontend,'index.html'))) throw new Error('Build the storefront before starting');
   const srv=createApp({products,orders,frontend}).listen(process.env.PORT||5000,'0.0.0.0');
   for(const signal of ['SIGTERM','SIGINT']) process.once(signal,()=>srv.close(()=>client.close()));

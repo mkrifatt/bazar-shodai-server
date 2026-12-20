@@ -38,3 +38,18 @@ if(process.env.BAZAR_LOCAL_PREVIEW!=='1') test('browse, save, list, and cancel i
  assert.equal(del.status,200);
  assert.deepEqual(await (await get('/orders',cookie)).json(),[]);
 });
+
+test('direct navigation and reload render the same frontend shell',async t=>{
+ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+ const frontend=fs.mkdtempSync(path.join(os.tmpdir(),'bazar-ui-'));
+ fs.writeFileSync(path.join(frontend,'index.html'),'<html>Bazar Shodai</html>');
+ const app=createApp({products:collection(catalog),orders:collection(),frontend});
+ const srv=await new Promise(resolve=>{const s=app.listen(0,'127.0.0.1',()=>resolve(s));});
+ t.after(()=>{srv.close();fs.unlinkSync(path.join(frontend,'index.html'));fs.rmdirSync(frontend);});
+ const base='http://127.0.0.1:'+srv.address().port;
+ for(const route of ['/','/orders','/shopping/pixel-7a']){
+  const result=await fetch(base+route);
+  assert.equal(result.status,200);
+  assert.match(await result.text(),/Bazar Shodai/);
+ }
+});
