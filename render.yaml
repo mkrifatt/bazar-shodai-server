@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: bazar-shodai
+    runtime: node
+    plan: free
+    buildCommand: npm ci && bash render-build.sh
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.21.0
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DATABASE
+        value: bazar_shodai_demo

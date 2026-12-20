@@ -1,0 +1,50 @@
+[
+  {
+    "_id": "galaxy-a54",
+    "name": "Samsung Galaxy A54",
+    "weight": "202 g",
+    "price": 48999,
+    "rank": 0,
+    "image": "/images/galaxy-a54.svg"
+  },
+  {
+    "_id": "pixel-7a",
+    "name": "Google Pixel 7a",
+    "weight": "193 g",
+    "price": 42999,
+    "rank": 1,
+    "image": "/images/pixel-7a.svg"
+  },
+  {
+    "_id": "redmi-note-13",
+    "name": "Redmi Note 13",
+    "weight": "188.5 g",
+    "price": 22999,
+    "rank": 2,
+    "image": "/images/redmi-note-13.svg"
+  },
+  {
+    "_id": "oneplus-nord-ce",
+    "name": "OnePlus Nord CE",
+    "weight": "170 g",
+    "price": 31999,
+    "rank": 3,
+    "image": "/images/oneplus-nord-ce.svg"
+  },
+  {
+    "_id": "galaxy-a15",
+    "name": "Samsung Galaxy A15",
+    "weight": "200 g",
+    "price": 18999,
+    "rank": 4,
+    "image": "/images/galaxy-a15.svg"
+  },
+  {
+    "_id": "motorola-g84",
+    "name": "Motorola Moto G84",
+    "weight": "166.8 g",
+    "price": 24500,
+    "rank": 5,
+    "image": "/images/motorola-g84.svg"
+  }
+]
